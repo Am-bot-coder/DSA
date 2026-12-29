@@ -1,0 +1,38 @@
+class Solution {
+    public boolean isCompleteTree(TreeNode root) {
+
+        if(root == null) return true;
+
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
+
+        boolean flag = false;
+
+        while(!q.isEmpty()) {
+
+            TreeNode temp = q.poll();
+
+            if(temp.left != null) {
+
+                if(flag) return false;
+
+                q.offer(temp.left);
+
+            } else {
+                flag = true;
+            }
+
+            if(temp.right != null) {
+
+                if(flag) return false;
+
+                q.offer(temp.right);
+
+            } else {
+                flag = true;
+            }
+        }
+
+        return true;
+    }
+}
